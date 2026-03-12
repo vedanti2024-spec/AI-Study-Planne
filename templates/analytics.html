@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard | Study Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Performance Analytics</h1>
+            <p>See how you're doing and make data-driven improvements.</p>
+        </div>
+    </header>
+    <main style="max-width:800px;margin:auto;">
+        <section style="margin-top:32px;">
+            <h2>Summary</h2>
+            <ul>
+                <li>Total study sessions: <strong>{{ session_count }}</strong></li>
+                <li>Total hours studied: <strong>{{ '%.2f'|format(total_hours) }}</strong> hrs</li>
+                <li>Tasks added: <strong>{{ task_count }}</strong></li>
+                <li>Upcoming reminders: <strong>{{ upcoming|length }}</strong></li>
+            </ul>
+        </section>
+
+        {% if subject_hours %}
+        <section style="margin-top:32px;">
+            <h2>Study Time by Subject</h2>
+            <canvas id="subjectChart" width="400" height="400"></canvas>
+            <p style="font-size:0.9em;color:#555;">(Pie chart shows hours per subject for sessions you have started and stopped.)</p>
+        </section>
+        {% else %}
+        <section style="margin-top:32px;">
+            <h2>Study Time by Subject</h2>
+            <p>No completed sessions yet, so there is no chart to display.</p>
+        </section>
+        {% endif %}
+
+        {% if upcoming %}
+        <section style="margin-top:32px;">
+            <h2>Next Reminders</h2>
+            <ul>
+                {% for r in upcoming %}
+                <li>{{ r.time.strftime('%Y-%m-%d %H:%M') }} – {{ r.title }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+
+    </main>
+    <!-- include Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    {% if subject_hours and subject_hours|length > 0 %}
+    const ctx = document.getElementById('subjectChart').getContext('2d');
+    const data = {
+        labels: {{ subject_hours.keys()|list|tojson }},
+        datasets: [{
+            data: {{ subject_hours.values()|list|tojson }},
+            backgroundColor: [
+                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'
+            ],
+        }]
+    };
+    const config = {
+        type: 'pie',
+        data: data,
+        options: {
+            responsive: true
+        }
+    };
+    new Chart(ctx, config);
+    {% endif %}
+    </script>
+</body>
+</html>

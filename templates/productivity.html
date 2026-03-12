@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Productivity Tracking | Study Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Productivity Tracking</h1>
+            <p>Start/stop study sessions and review your history.</p>
+        </div>
+    </header>
+    <main>
+        <section style="max-width:500px;margin:auto;">
+            <form method="post" class="schedule-form">
+                {% if active %}
+                    <p>Currently studying <strong>{{ active.subject }}</strong> since {{ active.start.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                    <button type="submit" name="action" value="stop">Stop Session</button>
+                {% else %}
+                    <label>Subject:<br>
+                        <input type="text" name="subject" placeholder="e.g. Math" required>
+                    </label><br><br>
+                    <button type="submit" name="action" value="start">Start Study Session</button>
+                {% endif %}
+            </form>
+        </section>
+
+        <section class="session-history" style="margin-top:32px;max-width:800px;">
+            <h2>Session History</h2>
+            {% if sessions %}
+            <table style="width:100%;border-collapse:collapse;">
+                <tr style="background:#f0f0f0;"><th>Subject</th><th>Start</th><th>End</th><th>Duration (hrs)</th></tr>
+                {% for s in sessions %}
+                <tr style="border-bottom:1px solid #ddd;">
+                    <td style="padding:8px;">{{ s.subject }}</td>
+                    <td style="padding:8px;">{{ s.start.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td style="padding:8px;">{{ s.end.strftime('%Y-%m-%d %H:%M') if s.end else '-' }}</td>
+                    <td style="padding:8px;">{{ "%.2f"|format(s.duration) if s.duration else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>No sessions recorded yet.</p>
+            {% endif %}
+        </section>
+
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

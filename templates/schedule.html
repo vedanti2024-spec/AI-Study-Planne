@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>AI Study Schedule Generator</h1>
+            <p>Enter your subjects, available hours, and goals to get a personalized study plan.</p>
+        </div>
+    </header>
+    <main>
+        <form method="post" class="schedule-form">
+            <label>Subjects & Periods (e.g. Math:3, Science:2):<br>
+                <input type="text" name="subjects" required value="{{ subjects_val }}">
+            </label><br><br>
+            <label>Available study hours per day:<br>
+                <input type="number" name="hours" min="1" max="24" required value="{{ hours_val }}">
+            </label><br><br>
+            <label>Study goal (e.g. exam date, topics):<br>
+                <input type="text" name="goal" required value="{{ goal_val }}">
+            </label><br><br>
+            <button type="submit">Generate Schedule</button>
+        </form>
+        {% if schedule %}
+        <section class="schedule-result">
+            <h2>Your Personalized Study Schedule</h2>
+            {% if warning %}
+            <div class="schedule-warning">{{ warning }}</div>
+            {% endif %}
+            <div class="schedule-cards">
+                {% for item in schedule %}
+                <div class="schedule-card">
+                    <img src="https://img.icons8.com/color/48/000000/open-book.png" alt="Subject">
+                    <span>{{ item }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

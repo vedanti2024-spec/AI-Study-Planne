@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reminders | Study Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Smart Reminders</h1>
+            <p>Create study reminders and never miss a deadline.</p>
+        </div>
+    </header>
+    <main>
+        <form method="post" class="schedule-form" style="max-width:400px;">
+            <label>Title:<br>
+                <input type="text" name="title" required>
+            </label><br><br>
+            <label>Date &amp; Time:<br>
+                <input type="datetime-local" name="datetime" required>
+            </label><br><br>
+            <button type="submit">Add Reminder</button>
+        </form>
+
+        <section style="margin-top:32px;max-width:800px;">
+            <h2>Your Reminders</h2>
+            {% if reminders %}
+            <ul style="list-style:none;padding:0;">
+                {% for r in reminders %}
+                <li style="background:#f9fafc;margin-bottom:12px;padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                    <strong>{{ r.title }}</strong><br>
+                    <small>{{ r.time.strftime('%Y-%m-%d %H:%M') }}</small>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No reminders set yet.</p>
+            {% endif %}
+        </section>
+
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

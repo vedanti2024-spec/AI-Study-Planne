@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Account | Study Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>My Account</h1>
+            <p>View your profile and saved study schedule.</p>
+        </div>
+    </header>
+    <main>
+        <section class="account-info">
+            <h2>Username: {{ username }}</h2>
+            <h3>Saved Study Schedule:</h3>
+            {% if schedule %}
+            <div class="schedule-cards">
+                {% for item in schedule %}
+                <div class="schedule-card">
+                    <img src="https://img.icons8.com/color/48/000000/open-book.png" alt="Subject">
+                    <span>{{ item }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No schedule saved yet.</p>
+            {% endif %}
+
+            <h3 style="margin-top:24px;">Productivity History:</h3>
+            {% if sessions %}
+            <ul class="session-list">
+                {% for sess in sessions %}
+                <li>
+                    <strong>{{ sess.subject }}</strong> –
+                    {% if sess.end %}
+                        {{ sess.start.strftime('%Y-%m-%d %H:%M') }} to {{ sess.end.strftime('%Y-%m-%d %H:%M') }}
+                        ({{ '%.2f'|format(sess.duration or 0) }} hrs)
+                    {% else %}
+                        Started at {{ sess.start.strftime('%Y-%m-%d %H:%M') }} (ongoing)
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No productivity sessions recorded yet.</p>
+            {% endif %}
+
+            <h3 style="margin-top:24px;">Upcoming Reminders:</h3>
+            {% if reminders %}
+            <ul class="reminder-list">
+                {% for r in reminders %}
+                <li>{{ r.time.strftime('%Y-%m-%d %H:%M') }} – {{ r.title }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No reminders set.</p>
+            {% endif %}
+        </section>
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

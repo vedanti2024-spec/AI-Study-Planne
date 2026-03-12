@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Management | Study Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Task Management</h1>
+            <p>Add, view, and manage your study tasks and deadlines.</p>
+        </div>
+    </header>
+    <main>
+        <form method="post" class="schedule-form" style="max-width:400px;">
+            <label>Task Title:<br>
+                <input type="text" name="title" required>
+            </label><br>
+            <label>Description:<br>
+                <input type="text" name="desc">
+            </label><br>
+            <label>Deadline:<br>
+                <input type="date" name="deadline" required>
+            </label><br>
+            <button type="submit">Add Task</button>
+        </form>
+        <section class="task-list" style="margin-top:32px;">
+            <h2>Your Tasks</h2>
+            {% if tasks %}
+            <ul style="list-style:none;padding:0;">
+                {% for task in tasks %}
+                <li style="background:#f9fafc;margin-bottom:12px;padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                    <strong>{{ task.title }}</strong> <span style="color:#4a90e2;">(Due: {{ task.deadline }})</span><br>
+                    <span>{{ task.desc }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No tasks added yet.</p>
+            {% endif %}
+        </section>
+        <div style="margin-top:32px;text-align:center;">
+            <a href="/" class="back-btn" style="display:inline-block;padding:10px 24px;background:#4a90e2;color:white;border-radius:8px;text-decoration:none;font-weight:500;">Back to Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>
